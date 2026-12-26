@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOPA GECC ONE</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #173654;
+      text-align: center;
+    }
+    main {
+      padding: 32px;
+    }
+    a {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: #173654;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DOPA GECC ONE</h1>
+    <p>ระบบสนับสนุนการขับเคลื่อนมาตรฐาน
+       ศูนย์ราชการสะดวก กรมการปกครอง</p>
+    <p>กำลังนำท่านเข้าสู่เว็บไซต์...</p>
+
+    <a id="enter" href="https://script.google.com/macros/s/AKfycbz1MEA8ZnY7c7zBNWT-HQjNfTU2T4HPEl46cWdgAYGaATRBIHgEw6OHcy6mL9cfZThfcQ/exec">
+      เข้าสู่เว็บไซต์
+    </a>
+  </main>
+
+  <script>
+    const link = document.getElementById('enter');
+    if (link.href.startsWith('https://script.google.com/macros/s/')) {
+      const target = new URL(link.href);
+      new URLSearchParams(location.search).forEach((value, key) => {
+        target.searchParams.set(key, value);
+      });
+      window.location.replace(target.href);
+    }
+  </script>
+</body>
+</html>
